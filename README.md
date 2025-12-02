@@ -40,3 +40,101 @@ spring.datasource.username=seu_usuario
 spring.datasource.password=sua_senha
 spring.jpa.hibernate.ddl-auto=update
 ```
+------
+
+## ▶️ Executando a aplicação
+
+```
+./gradlew bootRun
+
+```
+
+------
+
+## 🔑 Autenticação JWT
+
+### Registro
+
+`POST /auth/register`
+
+```
+{
+  "username": "user",
+  "password": "123456"
+}
+
+```
+
+### Login
+
+`POST /auth/login`
+
+```
+{
+  "username": "user",
+  "password": "123456"
+}
+
+```
+
+➡️ Resposta:
+
+```
+{
+  "token": "Bearer eyJhbGciOiJIUzI1NiJ9..."
+}
+
+```
+
+Use o token no header:
+
+```
+Authorization: Bearer <token>
+
+```
+
+------
+
+## 📖 Documentação Swagger
+
+Acesse:
+
+```
+http://localhost:8080/swagger-ui.html
+
+```
+
+Clique em **Authorize** e cole o token JWT para testar endpoints protegidos.
+
+------
+
+## 📂 Estrutura de pacotes
+
+```
+br.com.estudosjava2.agenda
+ ├── config        # Configurações de segurança
+ ├── controller    # Endpoints REST
+ ├── dto           # Objetos de transferência de dados
+ ├── security      # JWT e filtros
+ ├── service       # Regras de negócio
+ └── model         # Entidades JPA
+
+```
+
+------
+
+## ✅ Endpoints principais
+
+- `POST /auth/register` → Registrar usuário
+- `POST /auth/login` → Login e geração de token
+- `GET /clientes` → Listar clientes
+- `POST /clientes` → Criar cliente
+- `GET /agendamentos` → Listar agendamentos
+- `POST /agendamentos` → Criar agendamento
+- `DELETE /agendamentos/{id}` → Cancelar agendamento
+
+------
+
+## 👨‍💻 Autor
+
+Projeto desenvolvido por **Sérgio** como estudo de **Spring Boot + JWT + Swagger**.
